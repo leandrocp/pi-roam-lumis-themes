@@ -13,7 +13,7 @@ highlighting for code blocks to match.
 
 - 231 themes from Neovim. [See the full list](https://docs.lumis.sh/reference/themes)
 - Styles the interface: buttons, dialogs, menus, sidebar and tabs
-- Styles your chats: messages, code blocks, tables and links
+- Styles your chats: messages, code blocks, diffs, tables and links
 - Separate themes for light and dark, so Pi Roam can still follow your device
 - Searchable gallery, plus a command menu for keyboard users
 - Your picks follow you to every browser you sign in on

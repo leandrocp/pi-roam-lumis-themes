@@ -9,6 +9,9 @@ those: surfaces and borders are steps between background and text, the accent is
 that doesn't read as an error, and red, yellow, green and blue are its own nearest ones. Text is moved toward white or
 black where it would read below 4.5:1, code colors below 3:1, so a few themes look slightly stronger here than in Neovim.
 
+The red and green behind a diff's lines are kept about as bright as a code block, so only the hue changes and the code on
+top stays readable. `npm test` checks this for every theme.
+
 Five Solarized variants leave their background to the terminal; they get Solarized's own (`scripts/build-themes.mjs`).
 
 ## Updating the themes

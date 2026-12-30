@@ -95,6 +95,53 @@ export function readable(color: string, surface: string, ratio: number): string 
 	return end;
 }
 
+/** `color` at its hue's full strength: its strongest channel at 255. */
+function vivid(color: string): string {
+	const channels = rgbOf(color);
+	const most = Math.max(...channels, 1);
+	return `#${channels
+		.map((channel) =>
+			Math.round((channel / most) * 255)
+				.toString(16)
+				.padStart(2, "0"),
+		)
+		.join("")}`;
+}
+
+/** `surface`, lightened until a hue shows on it: a nearly black theme's fills are too dark for one. */
+function tintable(surface: string, least: number): string {
+	for (let share = 0; share < 1; share += 0.01) {
+		const lighter = mix(surface, WHITE, share);
+		if (luminance(lighter) >= least) return lighter;
+	}
+	return surface;
+}
+
+/**
+ * `canvas` tinted with `color`, no brighter (on a dark canvas) or darker (on a light one) than `limit`: what reads on
+ * `limit` reads on the tint, whatever its hue.
+ */
+function tint(canvas: string, color: string, limit: string, strength: number): string {
+	const most = luminance(limit);
+	if (most >= luminance(canvas)) {
+		const strong = mix(canvas, color, 0.45);
+		for (let share = 0; share < 1; share += 0.02) {
+			const tinted = mix(strong, BLACK, share);
+			if (luminance(tinted) <= most) return tinted;
+		}
+		return canvas;
+	}
+	// The hue at its strongest, so little of it shows; no more than `strength`, or a light green would outshine a red.
+	const bright = vivid(color);
+	let tinted = canvas;
+	for (let share = 0; share <= strength; share += 0.01) {
+		const next = mix(canvas, bright, share);
+		if (luminance(next) < most) break;
+		tinted = next;
+	}
+	return tinted;
+}
+
 /** Body text's least contrast, and that of large shapes, borders and code colors (WCAG AA). */
 const TEXT = 4.5;
 const SHAPE = 3;
@@ -111,11 +158,15 @@ export function tokensOf(theme: LumisTheme): Readonly<Record<string, string>> {
 	const step = (share: number) => mix(canvas, foreground, share);
 	// Text stands on the canvas and on fills: what reads on the strongest resting fill reads on both.
 	const fill = step(0.09);
-	const text = readable(foreground, fill, TEXT);
-	const muted = readable(mix(text, canvas, 0.28), fill, TEXT);
+	// A tint's limits: a diff's lines, and the marked words in them.
+	const line = tintable(fill, 0.013);
+	const marked = tintable(step(0.16), 0.024);
+	const text = readable(foreground, line, TEXT);
+	const muted = readable(mix(text, canvas, 0.28), line, TEXT);
 	// One color writes on every strong fill (the page has one token for it), so the fills are made to carry it.
 	const onFill = theme.appearance === "dark" ? mix(canvas, BLACK, 0.6) : mix(canvas, WHITE, 0.7);
-	const code = (color: string) => readable(color, fill, SHAPE);
+	// Code also stands on the marked words, the strongest tint.
+	const code = (color: string) => readable(color, marked, SHAPE);
 
 	const tokens: Record<string, string> = {
 		"background-canvas": canvas,
@@ -141,7 +192,7 @@ export function tokensOf(theme: LumisTheme): Readonly<Record<string, string>> {
 		"text-on-inverse-fill": canvas,
 		"text-on-primary-fill": onFill,
 		"icon-on-selected-fill": onFill,
-		"text-code": text,
+		"text-code": code(text),
 		"text-code-comment": code(colors.comment),
 		"text-code-punctuation": code(colors.punctuation),
 		"text-code-keyword": code(colors.keyword),
@@ -161,15 +212,15 @@ export function tokensOf(theme: LumisTheme): Readonly<Record<string, string>> {
 	};
 	/** The tokens of one meaning (an error, a warning), in its color. */
 	const meaning = (name: string, color: string) => {
-		const soft = mix(canvas, color, 0.16);
+		const soft = tint(canvas, color, line, 0.17);
 		strong(`fill-primary-${name}`, color);
 		tokens[`background-fill-secondary-${name}`] = soft;
-		tokens[`background-fill-secondary-${name}-hover`] = mix(canvas, color, 0.22);
-		tokens[`background-fill-secondary-${name}-active`] = mix(canvas, color, 0.28);
+		tokens[`background-fill-secondary-${name}-hover`] = tint(canvas, color, mix(line, marked, 0.5), 0.24);
+		tokens[`background-fill-secondary-${name}-active`] = tint(canvas, color, marked, 0.32);
 		tokens[`background-fill-ghost-${name}-hover`] = alpha(color, 0.1);
 		tokens[`background-fill-ghost-${name}-active`] = alpha(color, 0.18);
 		tokens[`border-${name}`] = readable(color, canvas, SHAPE);
-		tokens[`text-${name}`] = readable(color, fill, TEXT);
+		tokens[`text-${name}`] = readable(color, line, TEXT);
 		tokens[`text-on-secondary-fill-${name}`] = readable(color, soft, TEXT);
 	};
 	meaning("information", colors.accent);

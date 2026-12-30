@@ -44,3 +44,39 @@ it("shows a theme only in its appearance, and nothing for Pi's own colors", () =
 	assert.match(sheet, /\[data-color-scheme="dark"\]\{[^}]*--semantic-color-background-canvas:#282a36/);
 	assert.doesNotMatch(sheet, /light/);
 });
+
+it("keeps code readable on a diff's lines and marked words, added and removed lines apart", () => {
+	const code = ["comment", "punctuation", "keyword", "function", "string", "number", "type", "variable"];
+	const poor: string[] = [];
+	for (const theme of THEMES) {
+		const tokens = tokensOf(theme);
+		const check = (text: string, surface: string, least: number) => {
+			const ratio = contrast(tokens[text] ?? "", tokens[surface] ?? "");
+			if (!(ratio >= least)) poor.push(`${theme.id}: ${text} on ${surface} ${ratio.toFixed(2)}`);
+		};
+		for (const side of ["positive", "negative"]) {
+			const line = `background-fill-secondary-${side}`;
+			for (const name of code) {
+				check(`text-code-${name}`, line, 3);
+				check(`text-code-${name}`, `${line}-active`, 3);
+			}
+			check("text-code", line, 4.5);
+			check("text-secondary", line, 4.5);
+			check(`text-${side}`, line, 4.5);
+			if (tokens[line] === tokens[`${line}-active`]) poor.push(`${theme.id}: ${side} words aren't marked`);
+		}
+		const [added, removed] = ["positive", "negative"].map(
+			(side) => tokens[`background-fill-secondary-${side}`] ?? "",
+		);
+		if (added === undefined || removed === undefined || apart(added, removed) < 12)
+			poor.push(`${theme.id}: added ${added} like removed ${removed}`);
+	}
+	assert.deepEqual(poor, []);
+});
+
+/** How far apart two colors are in RGB. */
+function apart(a: string, b: string): number {
+	const channels = (hex: string) => [1, 3, 5].map((at) => Number.parseInt(hex.slice(at, at + 2), 16));
+	const other = channels(b);
+	return Math.hypot(...channels(a).map((channel, at) => channel - (other[at] ?? 0)));
+}

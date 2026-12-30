@@ -15,6 +15,20 @@ const BACKGROUNDS = {
 	solarized_osaka_light: "#fdf6e3",
 };
 
+/** Neovim's own diff and message colors: a theme that sets none shows these, so they say nothing of the theme. */
+const NEOVIM_DEFAULTS = new Set([
+	"#ffc0b9",
+	"#b3f6c0",
+	"#fce094",
+	"#8cf8f7",
+	"#a6dbff",
+	"#590008",
+	"#005523",
+	"#6b5300",
+	"#007373",
+	"#004c73",
+]);
+
 /** Words of the ids that a capital alone doesn't write as their themes do. */
 const WORDS = {
 	github: "GitHub",
@@ -103,7 +117,10 @@ for (const file of readdirSync(new URL("dist/json/", source)).sort()) {
 		at("punctuation.bracket"),
 	];
 	const statuses = ["constant", "comment.error", "comment.warning", "comment.note", "diff.plus", "diff.minus"];
-	const own = [...syntax.slice(1, 7), ...statuses.flatMap((key) => theme.highlights[key]?.fg?.toLowerCase() ?? [])];
+	const own = [
+		...syntax.slice(1, 7),
+		...statuses.flatMap((key) => theme.highlights[key]?.fg?.toLowerCase() ?? []),
+	].filter((color) => !NEOVIM_DEFAULTS.has(color));
 	const red = nearest(own, 0, 28, dark ? "#f0716b" : "#c4322e");
 	const yellow = nearest(own, 42, 24, dark ? "#e0af68" : "#8f5e15");
 	const green = nearest(own, 125, 50, dark ? "#8cc265" : "#3f7a2e");
