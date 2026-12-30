@@ -6,7 +6,7 @@ A theme switcher for Pi Roam with the 231 color themes provided by [Lumis](https
 
 ## Features
 
-- 231 themes, including Dracula, Catppuccin, Gruvbox, Tokyo Night and Rosé Pine
+- 231 themes from Neovim. [See the full list](https://docs.lumis.sh/reference/themes)
 - Colors the whole page, not just code
 - Separate themes for light and dark, so Pi Roam can still follow your device
 - Searchable gallery, plus a command menu for keyboard users
