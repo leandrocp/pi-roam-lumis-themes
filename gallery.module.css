@@ -1,0 +1,86 @@
+.gallery {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-padding-medium);
+}
+
+.hint {
+	margin: 0;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.heading {
+	margin: 0 0 var(--semantic-dimension-space-padding-small);
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-label);
+}
+
+.grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+	gap: var(--semantic-dimension-space-padding-small);
+}
+
+.card {
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	gap: var(--semantic-dimension-space-padding-small);
+	min-block-size: 4rem;
+	min-inline-size: 0;
+	padding: var(--semantic-dimension-space-padding-small);
+	border: var(--semantic-dimension-border-width-small) solid var(--semantic-color-border-secondary);
+	border-radius: var(--semantic-dimension-radius-medium);
+	background-color: transparent;
+	color: var(--semantic-color-text-primary);
+	font: var(--semantic-typography-ui-secondary);
+	text-align: start;
+	cursor: pointer;
+}
+
+.card:hover {
+	border-color: var(--semantic-color-border-primary);
+}
+
+.card[aria-pressed="true"] {
+	border-color: var(--semantic-color-focus-ring);
+	box-shadow: 0 0 0 1px var(--semantic-color-focus-ring);
+}
+
+.card:focus-visible {
+	outline: 2px solid var(--semantic-color-focus-ring);
+	outline-offset: 2px;
+}
+
+.name {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--semantic-dimension-space-padding-x-small);
+	min-block-size: 1.25rem;
+}
+
+.name svg {
+	flex: none;
+	inline-size: 1rem;
+	block-size: 1rem;
+}
+
+.label {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.dots {
+	display: flex;
+	gap: 0.3rem;
+	min-block-size: 0.625rem;
+}
+
+.dots > span {
+	inline-size: 0.625rem;
+	block-size: 0.625rem;
+	border-radius: 50%;
+}
