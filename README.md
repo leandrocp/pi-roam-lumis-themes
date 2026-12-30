@@ -4,9 +4,7 @@ A theme switcher for Pi Roam with the 231 color themes provided by [Lumis](https
 
 Applies styles to the whole interface: buttons, dialogs, sidebar, chat history, code blocks, and all.
 
-![Demo of the theme gallery](screenshots/demo.png)
-
-![A chat with a code block in the Dracula theme](screenshots/chat.png)
+![Demo: Pi Roam switching between Lumis themes, then the theme gallery](screenshots/demo.gif)
 
 ## Features
 
