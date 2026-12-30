@@ -1,4 +1,4 @@
-# Lumis themes
+# Pi Roam Lumis Themes
 
 A theme switcher for Pi Roam with the 231 color themes provided by [Lumis](https://lumis.sh).
 
