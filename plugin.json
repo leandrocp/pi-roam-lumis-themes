@@ -3,5 +3,6 @@
 	"name": "leandrocp.lumis-themes",
 	"version": "0.1.0",
 	"title": "Lumis themes",
-	"description": "A theme switcher for Pi Roam with the 200+ color themes provided by Lumis."
+	"description": "A theme switcher for Pi Roam with the 200+ color themes provided by Lumis.",
+	"icon": "auto_awesome"
 }

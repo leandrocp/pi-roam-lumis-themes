@@ -1,9 +1,10 @@
 // The page's part: the themes shown on every page, their gallery under "Your preferences", and the command.
 
 import { defineFacet, Translations } from "@earendil-works/pi-roam/v1";
-import { AutoAwesomeIcon, type Command, command, pageHold, useCommand } from "@earendil-works/pi-roam/v1/web";
+import { type Command, command, pageHold, useCommand } from "@earendil-works/pi-roam/v1/web";
 import { preferenceSection } from "@earendil-works/pi-roam/v1/web/preferences";
 import { ThemeGallery, ThemeMenuPage } from "./gallery.tsx";
+import { LumisIcon } from "./lumis-icon.tsx";
 import { messages } from "./messages.ts";
 import { lumisThemesPlugin } from "./plugin.ts";
 import { ThemeHold } from "./theme-hold.tsx";
@@ -12,7 +13,7 @@ import { ThemeHold } from "./theme-hold.tsx";
 const PickTheme: Command = {
 	id: lumisThemesPlugin.id("pick"),
 	title: messages.message("command"),
-	icon: AutoAwesomeIcon,
+	icon: LumisIcon,
 };
 
 export default defineFacet((_host, self) => {
@@ -22,7 +23,7 @@ export default defineFacet((_host, self) => {
 	preferenceSection(self, {
 		name: "color-themes",
 		title: messages.message("title"),
-		icon: AutoAwesomeIcon,
+		icon: LumisIcon,
 		component: ThemeGallery,
 	});
 	self.contribute(Translations, messages.translations);
