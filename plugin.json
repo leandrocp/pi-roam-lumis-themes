@@ -3,5 +3,5 @@
 	"name": "leandrocp.lumis-themes",
 	"version": "0.1.0",
 	"title": "Lumis themes",
-	"description": "A theme switcher for Pi Roam: the page and its code in any of the Neovim color themes Lumis (lumis.sh) ships, one for light and one for dark, picked from a searchable gallery or the command menu."
+	"description": "A theme switcher for Pi Roam with the 200+ color themes provided by Lumis."
 }
