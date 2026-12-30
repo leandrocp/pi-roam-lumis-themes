@@ -2,12 +2,18 @@
 
 A theme switcher for Pi Roam with the 231 color themes provided by [Lumis](https://lumis.sh).
 
+It styles the whole interface, including buttons, dialogs and the sidebar, as well as your chat history, with syntax
+highlighting for code blocks to match.
+
 ![Demo of the theme gallery](screenshots/demo.png)
+
+![A chat with a code block in the Dracula theme](screenshots/chat.png)
 
 ## Features
 
 - 231 themes from Neovim. [See the full list](https://docs.lumis.sh/reference/themes)
-- Colors the whole page, not just code
+- Styles the interface: buttons, dialogs, menus, sidebar and tabs
+- Styles your chats: messages, code blocks, tables and links
 - Separate themes for light and dark, so Pi Roam can still follow your device
 - Searchable gallery, plus a command menu for keyboard users
 - Your picks follow you to every browser you sign in on
