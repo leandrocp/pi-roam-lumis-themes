@@ -2,7 +2,17 @@
 
 A theme switcher for Pi Roam with the 231 color themes provided by [Lumis](https://lumis.sh).
 
-A theme colors the whole page: canvas, text, buttons, statuses and code.
+| Dracula | Catppuccin Latte |
+| --- | --- |
+| ![The theme gallery in Dracula](screenshots/gallery-dark.png) | ![The theme gallery in Catppuccin Latte](screenshots/gallery-light.png) |
+
+## Features
+
+- 231 themes, including Dracula, Catppuccin, Gruvbox, Tokyo Night and Rosé Pine
+- Colors the whole page, not just code
+- Separate themes for light and dark, so Pi Roam can still follow your device
+- Searchable gallery, plus a command menu for keyboard users
+- Your picks follow you to every browser you sign in on
 
 ## Install
 
@@ -10,46 +20,37 @@ A theme colors the whole page: canvas, text, buttons, statuses and code.
 pi-roam plugin install git:github.com/leandrocp/pi-roam-lumis-themes
 ```
 
-Or in Pi Roam: Plugins → Add plugin → `git:github.com/leandrocp/pi-roam-lumis-themes`.
+Or open **Plugins → Add plugin** in Pi Roam and paste `git:github.com/leandrocp/pi-roam-lumis-themes`.
 
-| Dark (Dracula) | Light (Catppuccin Latte) |
-| --- | --- |
-| ![The gallery in Dracula](screenshots/gallery-dark.png) | ![The gallery in Catppuccin Latte](screenshots/gallery-light.png) |
+## Quick start
 
-## For people
+1. Press `Ctrl+K` (`Cmd+K` on a Mac) and choose **Color theme…**.
+2. Type a name, like `tokyo`.
+3. Press `Enter` to apply it.
 
-- **Your settings → Color themes**: every theme as a card in its own colors, with a search.
-- **Command menu → Color theme…**: the same themes as a list.
+![Searching themes in the command menu](screenshots/command-menu.png)
 
-You keep one theme for light and one for dark, so Appearance's System still follows the device. Picking a theme for the
-appearance the page isn't showing also switches Appearance to it. **Pi default** gives Pi's own colors back. The picks are
-yours alone and follow you to every browser you sign in on.
+Prefer to browse? Open your settings and go to **Color themes** to see every theme in its own colors.
 
-![The command menu's theme list](screenshots/command-menu.png)
-
-## How a theme becomes the page's colors
-
-Lumis themes are for code: they give a background, a text color and syntax colors. `palette.ts` makes the rest from
-those: surfaces and borders are steps between background and text, the accent is the theme's first colorful syntax color
-that doesn't read as an error, and red, yellow, green and blue are its own nearest ones. Text is moved toward white or
-black where it would read below 4.5:1, code colors below 3:1, so a few themes look slightly stronger here than in Neovim.
-
-Five Solarized variants leave their background to the terminal; they get Solarized's own (`scripts/build-themes.mjs`).
+Pick a dark theme while you're in light mode and Pi Roam switches to dark for you, and the other way round. To get the
+original colors back, choose **Pi default**.
 
 ## Develop
 
 ```sh
 npm install --ignore-scripts
-npm run themes        # writes themes.ts and licenses/ from @lumis-sh/themes (after changing its version)
 npm run format
 npm run check
 npm test
-npm run test:page     # needs Chrome or Chromium (CHROMIUM_BIN names one)
+npm run test:page     # needs Chrome or Chromium
 ```
 
-With Pi Roam 1.12 `npm run test:page` fails to build the plugin when `node_modules` lies inside this folder ("outside the
-plugin's root"); run it from a copy whose `node_modules` is in the parent folder.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how themes are turned into page colors, how to update them, and a known issue
+with `npm run test:page`.
 
 ## Licenses
 
-The plugin is MIT (`LICENSE`). The themes' colors come from their Neovim plugins, each under its own license: `licenses/NOTICE.md`.
+The plugin is released under the [MIT license](LICENSE).
+
+The theme colors come from their original Neovim plugins, each under its own license. See
+[licenses/NOTICE.md](licenses/NOTICE.md) for the full list.
