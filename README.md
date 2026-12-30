@@ -2,8 +2,7 @@
 
 A theme switcher for Pi Roam with the 231 color themes provided by [Lumis](https://lumis.sh).
 
-It styles the whole interface, including buttons, dialogs and the sidebar, as well as your chat history, with syntax
-highlighting for code blocks to match.
+Applies styles to the whole interface: buttons, dialogs, sidebar, chat history, code blocks, and all.
 
 ![Demo of the theme gallery](screenshots/demo.png)
 
