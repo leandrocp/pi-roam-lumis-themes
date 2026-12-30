@@ -2,9 +2,7 @@
 
 A theme switcher for Pi Roam with the 231 color themes provided by [Lumis](https://lumis.sh).
 
-| Dracula | Catppuccin Latte |
-| --- | --- |
-| ![The theme gallery in Dracula](screenshots/gallery-dark.png) | ![The theme gallery in Catppuccin Latte](screenshots/gallery-light.png) |
+![Demo of the theme gallery](screenshots/demo.png)
 
 ## Features
 
@@ -27,8 +25,6 @@ Or open **Plugins → Add plugin** in Pi Roam and paste `git:github.com/leandroc
 1. Press `Ctrl+K` (`Cmd+K` on a Mac) and choose **Color theme…**.
 2. Type a name, like `tokyo`.
 3. Press `Enter` to apply it.
-
-![Searching themes in the command menu](screenshots/command-menu.png)
 
 Prefer to browse? Open your settings and go to **Color themes** to see every theme in its own colors.
 
