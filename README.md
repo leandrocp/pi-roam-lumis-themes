@@ -1,6 +1,6 @@
 # Pi Roam Lumis Themes
 
-A theme switcher for Pi Roam with the 231 color themes provided by [Lumis](https://lumis.sh).
+A theme switcher for Pi Roam with the 200+ color themes provided by [Lumis](https://lumis.sh).
 
 Applies styles to the whole interface: buttons, dialogs, sidebar, chat history, code blocks, and all.
 
