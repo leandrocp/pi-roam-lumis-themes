@@ -1,7 +1,8 @@
 # Lumis themes
 
-A theme switcher for Pi Roam with the 231 color themes [Lumis](https://lumis.sh) ships (Dracula, Catppuccin, Gruvbox,
-Tokyo Night, Rosé Pine, …). A theme colors the whole page: canvas, text, buttons, statuses and code.
+A theme switcher for Pi Roam with the 231 color themes provided by [Lumis](https://lumis.sh).
+
+A theme colors the whole page: canvas, text, buttons, statuses and code.
 
 ## Install
 
